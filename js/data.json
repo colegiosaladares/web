@@ -2,11 +2,11 @@
   "cursos": [
     {
       "id": "2025-26",
-      "file": "/saladares/js/data-2025-26.json"
+      "file": "/web/js/data-2025-26.json"
     },
     {
       "id": "2026-27",
-      "file": "/saladares/js/data-2026-27.json"
+      "file": "/web/js/data-2026-27.json"
     }
   ],
   "projects": [
@@ -33,7 +33,7 @@
   "pdfs": [
     {
       "name": "Memoria de la Actividad de Robótica, Programación y Nuevas Tecnologías.pdf",
-      "url": "/saladares/content/pdfs/PDF1.pdf",
+      "url": "/web/content/pdfs/PDF1.pdf",
       "size": "0.47 MB",
       "description": "Memoria de la Actividad de Robótica, Programación y Nuevas Tecnologías"
     },
@@ -45,7 +45,7 @@
     },
     {
       "name": "LEGO WeDo 1.0 (9580)",
-      "url": "/saladares/content/pdfs/PDF3.pdf",
+      "url": "/web/content/pdfs/PDF3.pdf",
       "size": "2.90 MB",
       "description": "Instrucciones de montaje (Building Instructions) -Flying-Bird"
     }
