@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEAM & Coffee · Un encuentro con la tecnología · Colegio Saladares</title>
+<meta name="description" content="Talleres gratuitos para familias del Colegio Saladares: ciberseguridad, inteligencia artificial y videojuegos. Plazas limitadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f4d; --navy2:#13307a; --cyan:#27b6ec; --violet:#6a3fd1; --teal:#12907a;
+  --sun:#ffb81f; --ink:#0f1b3d; --paper:#f4f8ff; --white:#fff;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --hand:'Caveat','Segoe Script','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--display);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+
+/* Botones */
+.btn{display:inline-block;background:var(--sun);color:var(--navy);font-weight:800;text-decoration:none;
+  padding:.95rem 1.7rem;border-radius:999px;font-size:1.05rem;box-shadow:0 6px 0 #c98a00;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #c98a00}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #c98a00}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 600px at 85% 10%,#1d4fb8 0,transparent 60%),linear-gradient(160deg,var(--navy) 0,#0a1740 100%);
+  color:var(--white);overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:7rem 0 5.5rem}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.92;font-weight:800;letter-spacing:-.03em}
+.hero h1 .amp{color:var(--cyan)}
+.tagline{font-family:var(--hand);font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;margin:.8rem 0 1.2rem;color:#cfe6ff}
+.lead{max-width:34rem;color:#dbe7ff;margin-bottom:1.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.35rem .9rem;border-radius:999px;font-size:.95rem}
+.cup{width:100%;max-width:360px;justify-self:center}
+.steam path{fill:none;stroke:#cfe6ff;stroke-width:7;stroke-linecap:round;opacity:0;animation:rise 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(24px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-34px)}}
+.wave{display:block;width:100%;height:60px;position:absolute;bottom:-1px;left:0}
+
+
+/* ── NAV (misma identidad que la web de RobotikSD) ── */
+.site-nav{position:fixed;top:0;left:0;width:100%;z-index:50;background:rgba(2,6,23,.6);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 25px 50px -12px rgba(99,102,241,.1)}
+.site-nav .in{display:flex;justify-content:space-between;align-items:center;max-width:80rem;margin:0 auto;padding:.75rem 2rem}
+.site-brand{font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:#a5b4fc;letter-spacing:-.05em;text-decoration:none;line-height:1.75rem}
+.site-links{display:none;align-items:center;gap:1.5rem;font:500 .875rem/1.25rem 'Plus Jakarta Sans',system-ui,sans-serif}
+.site-links a{color:#c1c6d7;text-decoration:none;transition:color .15s}
+.site-links a:hover{color:#b8c3ff}
+.site-links a.proj{display:flex;align-items:center;gap:.25rem;color:#00dbe9;font-weight:700}
+.site-links a.proj:hover{color:#00dbe9;opacity:.85}
+.msym{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.site-cta{background:#6d88ff;color:#001e78;padding:.5rem 1.25rem;border-radius:.5rem;font:700 .875rem/1.25rem 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;transform:scale(.95);transition:transform .15s,background .15s}
+.site-cta:hover{background:rgba(109,136,255,.9)}
+.site-cta:active{transform:scale(.9)}
+@media (min-width:768px){.site-links{display:flex}}
+
+/* ── FOOTER ── */
+.site-footer{background:#020617;border-top:1px solid rgba(30,41,59,.5);font-family:'Manrope',system-ui,sans-serif;font-size:.75rem;line-height:1rem}
+.site-footer .in{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;max-width:80rem;margin:0 auto;padding:2rem}
+.site-footer .l{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.site-footer .fb{font:700 1.125rem/1.75rem 'Space Grotesk',system-ui,sans-serif;color:#a5b4fc}
+.site-footer .fp{display:flex;align-items:center;gap:.25rem;color:#64748b;text-decoration:none;transition:color .15s}
+.site-footer .fp:hover{color:#00dbe9}
+.site-footer .c{color:#94a3b8;text-align:center}
+.site-footer .c strong{color:#cbd5e1}
+.site-footer .c span,.site-footer .c span a{color:#64748b}
+.site-footer .r{color:#475569;text-align:center}
+.site-footer a{color:inherit;text-decoration:none}
+.site-footer .l,.site-footer .r{flex:none}
+.site-footer .fp{white-space:nowrap}
+@media (min-width:768px){.site-footer .in{flex-direction:row}.site-footer .l{align-items:flex-start}}
+
+/* Secciones */
+section{padding:4.5rem 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.02em;font-weight:800;color:var(--navy);margin-bottom:.8rem}
+.sub{max-width:40rem;margin-bottom:2.5rem;color:#37466e}
+
+/* Tarjetas de talleres */
+.card:nth-child(1){background:linear-gradient(160deg,#1555c0,#0b2a6b)}
+.card:nth-child(2){background:linear-gradient(160deg,#7b4de0,#3a1d86)}
+.card:nth-child(3){background:linear-gradient(160deg,#16a58b,#0b5c4e)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:stretch}
+.card{border-radius:28px;color:#fff;padding:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card .body{padding:1.3rem 1.6rem 1.8rem}
+.date{display:flex;align-items:baseline;gap:.6rem;font-weight:800}
+.date b{font-size:4.6rem;line-height:1;letter-spacing:-.04em}
+.date span{font-size:1.15rem;line-height:1.15}
+.card h3{font-size:1.7rem;line-height:1.1;margin:0 0 .2rem}
+.card .motto{font-family:var(--hand);font-size:1.5rem;opacity:.9;margin-bottom:.8rem}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:365/230;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;width:78px;background:#fff;color:var(--navy);border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.badge i{display:block;background:var(--sun);font-style:normal;font-weight:800;font-size:.72rem;letter-spacing:.04em;padding:.2rem 0}
+.badge b{display:block;font-size:2.3rem;line-height:1.05;padding-top:.15rem}
+.badge small{display:block;font-size:.78rem;color:#37466e;padding-bottom:.35rem}
+.card ul{padding-left:1.1rem;margin-top:auto;font-size:.98rem}
+.card li{margin:.25rem 0}
+.card p{font-size:1rem}
+
+/* Datos prácticos */
+.info{background:var(--white)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.fact{border-left:5px solid var(--cyan);padding:.4rem 0 .4rem 1rem}
+.fact:nth-child(2){border-color:var(--violet)}.fact:nth-child(3){border-color:var(--teal)}.fact:nth-child(4){border-color:var(--sun)}
+.fact b{display:block;font-size:1.5rem;color:var(--navy);line-height:1.15}
+.fact span{color:#37466e;font-size:.95rem}
+
+/* Laboratorio */
+.lab{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.lab h2{color:#fff}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.lab p{color:#dbe7ff;margin-bottom:1rem}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:1.4rem}
+a.pill{display:block;text-decoration:none;color:inherit;transition:background .2s,transform .2s,border-color .2s}
+a.pill:hover{background:rgba(255,255,255,.16);border-color:var(--sun);transform:translateY(-3px)}
+.pill .go{display:inline-block;margin-top:.7rem;font-weight:800;color:var(--sun);font-size:.95rem}
+.pill svg{width:54px;height:54px;margin-bottom:.6rem}
+.pill b{display:block;font-size:1.25rem}
+.pill span{font-size:.95rem;color:#cfe0ff}
+
+/* Inscripción */
+.cta{text-align:center}
+.cta-box{background:linear-gradient(135deg,var(--sun),#ffd35c);border-radius:36px;padding:3.5rem 1.5rem;color:var(--navy)}
+.cta-box h2{margin-bottom:.6rem}
+.cta-box p{max-width:36rem;margin:0 auto 1.8rem}
+.cta-box .btn{background:var(--navy);color:#fff;box-shadow:0 6px 0 #040d26}
+.cta-box .btn:hover{box-shadow:0 3px 0 #040d26}
+.cta-box small{display:block;margin-top:1.3rem;font-size:.9rem}
+
+
+@media (max-width:900px){
+  .hero-grid,.lab-grid{grid-template-columns:1fr}
+  .cup{max-width:240px;order:-1}
+  .cards{grid-template-columns:1fr}
+  
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.facts,.pills{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .steam path{animation:none;opacity:.6}
+  .btn,a.pill,.site-cta,.site-links a{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Principal">
+  <div class="in">
+    <a class="site-brand" href="#">Laboratorio STEAM</a>
+    <div class="site-links">
+      <a href="#talleres">Talleres</a>
+      <a href="#info">Información</a>
+      <a href="#laboratorio">Laboratorio</a>
+    </div>
+    <a class="site-cta" href="#" data-form>Inscríbete Ahora</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+
+    <div class="hero-grid">
+      <div>
+        <h1>STEAM <span class="amp">&</span> Coffee</h1>
+        <p class="tagline">Un encuentro con la tecnología</p>
+        <p class="lead">Tres talleres gratuitos para descubrir, experimentar y compartir en familia el mundo STEAM. Comprender la tecnología para acompañar mejor a nuestros hijos.</p>
+        <a class="btn" href="#" data-form>Reservar mi plaza</a>
+        <div class="chips">
+          <span class="chip">Gratis</span><span class="chip">Plazas limitadas</span><span class="chip">15:30 – 16:30 h</span>
+        </div>
+      </div>
+      <svg class="cup" viewBox="0 0 300 300" role="img" aria-label="Taza de café con vapor">
+        <g class="steam"><path d="M110 90c-20-20 20-30 0-55"/><path d="M150 90c-20-20 20-30 0-55"/><path d="M190 90c-20-20 20-30 0-55"/></g>
+        <path d="M60 110h180v60c0 50-40 90-90 90s-90-40-90-90z" fill="#fff"/>
+        <path d="M240 130h18c24 0 24 50 0 50h-24" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="150" cy="112" rx="84" ry="14" fill="#27b6ec" opacity=".35"/>
+        <g stroke="#13307a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M150 235v-45m0 0l-22-22m22 22l22-22m-22 8v-30"/><circle cx="128" cy="166" r="5" fill="#13307a"/><circle cx="172" cy="166" r="5" fill="#13307a"/><circle cx="150" cy="150" r="5" fill="#13307a"/></g>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C200 0 400 60 650 30S1050 0 1200 30v30z" fill="#f4f8ff"/></svg>
+</header>
+
+<main>
+<section id="talleres">
+  <div class="wrap">
+    <h2>Tres lunes, tres temas que ya viven en casa</h2>
+    <p class="sub">Un taller al mes, de enero a marzo de 2027. Puedes venir a uno, a dos o a los tres.</p>
+
+    <div class="cards">
+      <article class="card">
+        <img class="thumb" src="img/ciber.jpg" alt="Escudo con candado digital" width="365" height="230" loading="lazy">
+        <div class="badge" aria-label="18 de enero, lunes"><i>ENERO</i><b>18</b><small>lunes</small></div>
+        <div class="body">
+          <h3>Ciberseguridad</h3>
+          <p class="motto">Protege lo que importa</p>
+          <p>Descubre cómo mantener seguros nuestros dispositivos, datos y privacidad en un mundo digital cada vez más conectado.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/ia.jpg" alt="Robot con panel de inteligencia artificial" width="365" height="230" loading="lazy">
+        <div class="badge" aria-label="15 de febrero, lunes"><i>FEBRERO</i><b>15</b><small>lunes</small></div>
+        <div class="body">
+          <h3>Inteligencia Artificial</h3>
+          <p class="motto">Una aliada en nuestro día a día</p>
+          <p>Explora qué es la IA, cómo funciona y qué puede hacer por nosotros (y por nuestros hijos).</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/juegos.jpg" alt="Mando de videojuegos y marcianitos" width="365" height="230" loading="lazy">
+        <div class="badge" aria-label="15 de marzo, lunes"><i>MARZO</i><b>15</b><small>lunes</small></div>
+        <div class="body">
+          <h3>Videojuegos</h3>
+          <p class="motto">¿Qué hay detrás de la pantalla?</p>
+          <p>Conoce la tecnología, los mecanismos de diseño y el impacto de los videojuegos en la vida de nuestros hijos.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info" aria-labelledby="info-t">
+  <div class="wrap">
+    <h2 id="info-t">Lo que necesitas saber</h2>
+    <div class="facts">
+      <div class="fact"><b>Gratis</b><span>Sin coste para las familias del colegio.</span></div>
+      <div class="fact"><b>15:30 – 16:30 h</b><span>Una hora, un café y mucha curiosidad.</span></div>
+      <div class="fact"><b>Laboratorio STEAM</b><span>Colegio Saladares.</span></div>
+      <div class="fact"><b>Plazas limitadas</b><span>Inscríbete cuanto antes con el formulario.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="laboratorio">
+  <div class="wrap lab-grid">
+    <div>
+      <h2>Conoce lo que hacemos en el Laboratorio STEAM</h2>
+      <p>Estos talleres son también una puerta abierta a nuestra actividad extraescolar. Queremos que veas con tus propios ojos cómo aprenden tus hijos: creando, probando y equivocándose hasta que funciona.</p>
+      <p>Si te gusta lo que ves, el equipo del Laboratorio te contará cómo participar.</p>
+    </div>
+    <div class="pills">
+      <a class="pill" data-link="programacion" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="4" y="8" width="46" height="34" rx="6" fill="none" stroke="#27b6ec" stroke-width="4"/><path d="M18 20l-7 7 7 7m18-14l7 7-7 7" fill="none" stroke="#ffb81f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 48h22" stroke="#27b6ec" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>Programación, Robótica y Nuevas Tecnologías</b><span>Accede nuestra web para conocer como es la actividad.</span>
+        <span class="go">Saber más ›</span>
+      </a>
+      <a class="pill" data-link="robotica" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="10" y="14" width="34" height="26" rx="8" fill="none" stroke="#27b6ec" stroke-width="4"/><circle cx="21" cy="27" r="3.5" fill="#ffb81f"/><circle cx="33" cy="27" r="3.5" fill="#ffb81f"/><path d="M27 14V6" stroke="#27b6ec" stroke-width="4" stroke-linecap="round"/><path d="M18 46h18" stroke="#27b6ec" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>Proyectos del Laboratorio</b><span>¿Quieres ver lo que hacemos en el Laboratorio STEAM?.</span>
+        <span class="go">Ver más ›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="inscripcion">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Reserva tu plaza</h2>
+      <p>Rellena el formulario de inscripción, tarda menos de un minuto. Las plazas de cada taller son limitadas.</p>
+      <a class="btn" href="#" data-form>Ir al formulario de inscripción</a>
+      <small>Iniciativa nueva del Laboratorio STEAM: tu participación nos ayuda a seguir.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="in">
+    <div class="l">
+      <div class="fb">Laboratorio STEAM</div>
+      <a class="fp" href="https://colegiosaladares.github.io/web/proyectos"><span class="msym" style="font-size:12px" aria-hidden="true">science</span>Proyectos del Aula</a>
+    </div>
+    <div class="c">
+      <strong>STEAM &amp; Coffee · Un encuentro con la tecnología</strong><br>
+      <span><a href="https://attendis.com/colegios-almeria/saladares/" target="_blank" rel="noopener noreferrer">www.altaduna-saladares.com</a></span>
+    </div>
+    <div class="r">© 2026 <a href="http://academiatecnopolis.com" target="_blank" rel="noopener noreferrer">Academia Tecnópolis</a>. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  // Pega aquí el enlace de tu Google Form
+  const FORM_URL = "https://forms.gle/PON-AQUI-TU-ENLACE";
+  // Pega aquí las URL de las páginas de Programación y Robótica
+  const LINKS = {
+    programacion: "https://colegiosaladares.github.io/web",
+    robotica: "https://colegiosaladares.github.io/web/proyectos"
+  };
+  document.querySelectorAll("[data-link]").forEach(a => { a.href = LINKS[a.dataset.link]; });
+  document.querySelectorAll("[data-form]").forEach(a => {
+    a.href = FORM_URL; a.target = "_blank"; a.rel = "noopener";
+  });
+</script>
+</body>
+</html>
