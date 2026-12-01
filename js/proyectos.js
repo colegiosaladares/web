@@ -11,7 +11,7 @@
  */
 
 // ─── CONFIG ─────────────────────────────────────────────────────────────────
-const DATA_URL = '/saladares/js/data.json';
+const DATA_URL = '/web/js/data.json';
 const YOUTUBE_NOCOOKIE = 'https://www.youtube-nocookie.com/embed/';
 
 // ─── STATE ──────────────────────────────────────────────────────────────────
